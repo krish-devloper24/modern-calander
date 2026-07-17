@@ -1,0 +1,236 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing:border-box;
+    font-family:'poppins',sans-serif;
+
+}
+body{
+    background:linear-gradient(132deg,#0f172a,#020617,#111827);
+    color:#111;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow:hidden;
+}
+.dashboard{
+    width: 95%;
+    height:90%;
+    display:grid;
+    grid-template-columns:280px 1fr 320px;
+    grid-template-rows: 1fr 1fr;
+    gap:20px;
+    padding:20px;
+
+}
+.weather, .clock-card, .calendar, .stats{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 30px rgba(0,255,255,.15),0 0 60px rgba(0,0,0,.15);
+}
+.clock-card{
+    display: flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+}
+.clock{
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    border:8px solid rgba(255,255,255,.1);
+    box-shadow:0 0 40px cyan, inset 0 0 40px #000;
+}
+.center-dot{
+    position: absolute;
+    top: 18%;
+    left: 18%;
+    background:#00e5ff;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    z-index:10;
+}
+.hour, .minute,.second{
+    position: absolute;
+    left:50%;
+    bottom:50%;
+    transform-origin: bottom;
+    border-radius:10px;
+}
+.hour{
+    width:8px;
+    height:70px;
+    background:#fff;
+    margin-left:-4px;
+}
+.minute{
+    width:5px;
+    height:100px;
+    background:#00e5ff;
+    margin-left:-2.5px;
+
+}
+.second{
+    width:2px;
+    height:120px;
+    background:#ff1744;
+    margin-left:-1px;
+}
+#digital{
+    margin-top:30px;
+    font-size:42px;
+    letter-spacing:4px;
+    font-weight:700;
+    color:#00e5ff;
+    text-shadow:0  0 15px cyan;
+}
+#date{
+    margin-top:10px;
+    font-size:18px;
+    opacity:.8;
+}
+.temperature{
+    font-size:70px;
+    font-weight:bold;
+    color:#ffd54f;
+    text-shadow:0 0 20px orange;
+
+}
+.city{
+    font-size:22px;
+    margin-top:15px;
+}
+.bars{
+    display: flex;
+    justify-content:space-between;
+    align-items:center;
+    height:220px;
+    margin-top:30px;
+}
+.bar{
+    width:22px;
+    border-radius:15px;
+    background:linear-gradient(#00e5ff,#7c3aed);
+    animation:grow 2s infinite alternate;
+}
+@keyframes grow{
+    from{
+        transform:scaleY(.5);
+    }
+    to{
+        transform:scaleY(1);
+    }
+}
+.calendar{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content: center;
+}
+.month{
+    font-size:22px;
+    font-weight:600;
+    margin:15px 0;
+    color:#00e5ff;
+}
+.days, .numbers{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:12px;
+    width:100%;
+    text-align:center;
+}
+.days span{
+    font-size:14px;
+    color:#94e3b8;
+    font-weight:600;
+}
+.numbers div{
+    height:42px;
+    width:42px;
+    line-height:42px;
+    border-radius:50%;
+    transition:.3s;
+    cursor:pointer;
+    margin:auto;
+}
+.numbers div:hover{
+    background:rgba(255,255,255,.1);
+    color:#00e5ff;
+    transform: scale(1.15);
+    box-shadow:0 0 15px cyan;
+
+}
+.today{
+    background:#7c3aed;
+    box-shadow:0 0 20px #7c3aed;
+}
+.weather{
+    text-align:center;
+}
+.weather-icon{
+     font-size:80px;
+     animation:float 3s ease-in-out infinite;
+     
+}
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+.bar:nth-child(1){background:#00e5ff;}
+.bar:nth-child(2){background:#6200ff;}
+.bar:nth-child(3){background:#4c00ff;}
+.bar:nth-child(4){background:#ff8800;}
+.bar:nth-child(5){background:#ff0077;}
+.bar:nth-child(6){background:#3700ff;}
+.bar:nth-child(7){background:#88ff00;}
+
+.body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#7c3aed44;
+    border-radius:50%;
+    filter:blur(120px);
+    bottom:-220px;
+    right:-120px;
+    animation:move2 10s infinite alternate;
+}
+@keyframes move1{
+    to{
+        transform: translate(150px,120px);
+    }
+}
+@keyframes move2{
+    to{
+        transform: translate(-120px,-100px);
+    }
+}
+@media(max-width:1100px){
+    .dashboard{
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .clock{
+        width: 240px;
+        height: 240px;
+    }
+    #digital{
+        font-size:32px;
+    }
+}
